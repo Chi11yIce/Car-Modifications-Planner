@@ -1,0 +1,382 @@
+[
+  {
+    "id": "intake-turbo4",
+    "name": "Cold air intake",
+    "category": "intake",
+    "cost": 320,
+    "compatible_vehicles": ["civic-si-10", "wrx-va", "gti-mk7"],
+    "ratings": {"acceleration": 3, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Feeds the turbo cooler, less restricted air."
+  },
+  {
+    "id": "intake-na4",
+    "name": "Cold air intake",
+    "category": "intake",
+    "cost": 300,
+    "compatible_vehicles": ["miata-nd2", "gr86"],
+    "ratings": {"acceleration": 2, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Small top-end gain and a sharper throttle."
+  },
+  {
+    "id": "intake-v8",
+    "name": "Cold air intake",
+    "category": "intake",
+    "cost": 400,
+    "compatible_vehicles": ["mustang-gt-s550"],
+    "ratings": {"acceleration": 4, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Larger tube and filter let the V8 breathe at high rpm."
+  },
+  {
+    "id": "catback-4cyl",
+    "name": "Cat-back exhaust",
+    "category": "exhaust",
+    "cost": 750,
+    "compatible_vehicles": ["civic-si-10", "wrx-va", "gti-mk7", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 3, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Reduces back pressure and saves weight over the stock exhaust."
+  },
+  {
+    "id": "catback-v8",
+    "name": "Cat-back exhaust",
+    "category": "exhaust",
+    "cost": 1100,
+    "compatible_vehicles": ["mustang-gt-s550"],
+    "ratings": {"acceleration": 3, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Reduces back pressure and saves weight over the stock exhaust."
+  },
+  {
+    "id": "tune-civic",
+    "name": "ECU tune",
+    "category": "tune",
+    "cost": 650,
+    "compatible_vehicles": ["civic-si-10"],
+    "ratings": {"acceleration": 8, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Raises boost and torque limits that are conservative from the factory."
+  },
+  {
+    "id": "tune-wrx",
+    "name": "ECU tune",
+    "category": "tune",
+    "cost": 675,
+    "compatible_vehicles": ["wrx-va"],
+    "ratings": {"acceleration": 8, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Smooths the torque dip and raises boost."
+  },
+  {
+    "id": "tune-gti",
+    "name": "ECU tune",
+    "category": "tune",
+    "cost": 600,
+    "compatible_vehicles": ["gti-mk7"],
+    "ratings": {"acceleration": 9, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "The largest power gain per dollar on this engine."
+  },
+  {
+    "id": "tune-v8",
+    "name": "ECU tune",
+    "category": "tune",
+    "cost": 500,
+    "compatible_vehicles": ["mustang-gt-s550"],
+    "ratings": {"acceleration": 6, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Optimizes timing for premium fuel and sharpens the throttle."
+  },
+  {
+    "id": "tune-na4",
+    "name": "ECU tune",
+    "category": "tune",
+    "cost": 450,
+    "compatible_vehicles": ["miata-nd2", "gr86"],
+    "ratings": {"acceleration": 5, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Fills in the mid-range torque curve."
+  },
+  {
+    "id": "downpipe-civic",
+    "name": "High-flow downpipe",
+    "category": "downpipe",
+    "cost": 700,
+    "compatible_vehicles": ["civic-si-10"],
+    "ratings": {"acceleration": 6, "handling": 0, "braking": 0},
+    "requires": ["tune-civic"],
+    "reason": "Frees up the turbo outlet. Check local emissions rules first."
+  },
+  {
+    "id": "downpipe-wrx",
+    "name": "High-flow downpipe",
+    "category": "downpipe",
+    "cost": 700,
+    "compatible_vehicles": ["wrx-va"],
+    "ratings": {"acceleration": 6, "handling": 0, "braking": 0},
+    "requires": ["tune-wrx"],
+    "reason": "Frees up the turbo outlet. Check local emissions rules first."
+  },
+  {
+    "id": "downpipe-gti",
+    "name": "High-flow downpipe",
+    "category": "downpipe",
+    "cost": 700,
+    "compatible_vehicles": ["gti-mk7"],
+    "ratings": {"acceleration": 6, "handling": 0, "braking": 0},
+    "requires": ["tune-gti"],
+    "reason": "Frees up the turbo outlet. Check local emissions rules first."
+  },
+  {
+    "id": "intercooler-turbo",
+    "name": "Upgraded intercooler",
+    "category": "intercooler",
+    "cost": 625,
+    "compatible_vehicles": ["civic-si-10", "wrx-va", "gti-mk7"],
+    "ratings": {"acceleration": 4, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Keeps power consistent on back-to-back pulls."
+  },
+  {
+    "id": "headers-na4",
+    "name": "High-flow header",
+    "category": "header",
+    "cost": 800,
+    "compatible_vehicles": ["miata-nd2", "gr86"],
+    "ratings": {"acceleration": 5, "handling": 0, "braking": 0},
+    "requires": ["tune-na4"],
+    "reason": "Improves exhaust flow. Check local emissions rules first."
+  },
+  {
+    "id": "supercharger-v8",
+    "name": "Supercharger kit",
+    "category": "forced-induction",
+    "cost": 7500,
+    "compatible_vehicles": ["mustang-gt-s550"],
+    "ratings": {"acceleration": 10, "handling": 0, "braking": 0},
+    "requires": ["tune-v8"],
+    "reason": "Transforms straight-line performance on an otherwise stock engine."
+  },
+  {
+    "id": "supercharger-na4",
+    "name": "Supercharger kit",
+    "category": "forced-induction",
+    "cost": 6200,
+    "compatible_vehicles": ["miata-nd2", "gr86"],
+    "ratings": {"acceleration": 10, "handling": 0, "braking": 0},
+    "requires": ["tune-na4"],
+    "reason": "Adds the mid-range torque these engines lack."
+  },
+  {
+    "id": "battery-light",
+    "name": "Lightweight battery",
+    "category": "battery",
+    "cost": 280,
+    "compatible_vehicles": ["civic-si-10", "wrx-va", "gti-mk7", "mustang-gt-s550", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 2, "handling": 2, "braking": 0},
+    "requires": [],
+    "reason": "Takes roughly 20-30 lb off the nose or rear of the car."
+  },
+  {
+    "id": "shifter-short",
+    "name": "Short-throw shifter",
+    "category": "shifter",
+    "cost": 260,
+    "compatible_vehicles": ["civic-si-10", "wrx-va", "gti-mk7", "mustang-gt-s550", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 2, "handling": 0, "braking": 0},
+    "requires": [],
+    "reason": "Quicker, more precise gear changes. Manual transmissions only."
+  },
+  {
+    "id": "tires-compact",
+    "name": "Performance summer tires (set of 4)",
+    "category": "tires",
+    "cost": 720,
+    "compatible_vehicles": ["civic-si-10", "gti-mk7", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 5, "handling": 9, "braking": 8},
+    "requires": [],
+    "reason": "Grip improves launching, cornering, and stopping all at once."
+  },
+  {
+    "id": "tires-wide",
+    "name": "Performance summer tires (set of 4)",
+    "category": "tires",
+    "cost": 1080,
+    "compatible_vehicles": ["wrx-va", "mustang-gt-s550"],
+    "ratings": {"acceleration": 5, "handling": 9, "braking": 8},
+    "requires": [],
+    "reason": "Grip improves launching, cornering, and stopping all at once."
+  },
+  {
+    "id": "wheels-compact",
+    "name": "Lightweight 17-inch wheels (set of 4)",
+    "category": "wheels",
+    "cost": 1150,
+    "compatible_vehicles": ["civic-si-10", "gti-mk7", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 3, "handling": 5, "braking": 3},
+    "requires": [],
+    "reason": "Less unsprung weight improves response over bumps."
+  },
+  {
+    "id": "wheels-wide",
+    "name": "Lightweight 18-inch wheels (set of 4)",
+    "category": "wheels",
+    "cost": 1650,
+    "compatible_vehicles": ["wrx-va", "mustang-gt-s550"],
+    "ratings": {"acceleration": 3, "handling": 5, "braking": 3},
+    "requires": [],
+    "reason": "Less unsprung weight improves response over bumps."
+  },
+  {
+    "id": "springs-compact",
+    "name": "Lowering springs",
+    "category": "suspension",
+    "cost": 280,
+    "compatible_vehicles": ["civic-si-10", "gti-mk7", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 0, "handling": 4, "braking": 0},
+    "requires": [],
+    "reason": "Lowers the center of gravity while keeping the stock dampers."
+  },
+  {
+    "id": "springs-wide",
+    "name": "Lowering springs",
+    "category": "suspension",
+    "cost": 320,
+    "compatible_vehicles": ["wrx-va", "mustang-gt-s550"],
+    "ratings": {"acceleration": 0, "handling": 4, "braking": 0},
+    "requires": [],
+    "reason": "Lowers the center of gravity while keeping the stock dampers."
+  },
+  {
+    "id": "coilovers-compact",
+    "name": "Adjustable coilovers",
+    "category": "suspension",
+    "cost": 1200,
+    "compatible_vehicles": ["civic-si-10", "gti-mk7", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 0, "handling": 9, "braking": 2},
+    "requires": [],
+    "reason": "Adjustable height and damping for street or track use."
+  },
+  {
+    "id": "coilovers-wide",
+    "name": "Adjustable coilovers",
+    "category": "suspension",
+    "cost": 1500,
+    "compatible_vehicles": ["wrx-va", "mustang-gt-s550"],
+    "ratings": {"acceleration": 0, "handling": 9, "braking": 2},
+    "requires": [],
+    "reason": "Adjustable height and damping for street or track use."
+  },
+  {
+    "id": "swaybar-fwd",
+    "name": "Rear sway bar",
+    "category": "sway-bar",
+    "cost": 230,
+    "compatible_vehicles": ["civic-si-10", "gti-mk7"],
+    "ratings": {"acceleration": 0, "handling": 6, "braking": 0},
+    "requires": [],
+    "reason": "Reduces the understeer typical of front-wheel drive."
+  },
+  {
+    "id": "swaybar-awd",
+    "name": "Front and rear sway bars",
+    "category": "sway-bar",
+    "cost": 420,
+    "compatible_vehicles": ["wrx-va"],
+    "ratings": {"acceleration": 0, "handling": 6, "braking": 0},
+    "requires": [],
+    "reason": "Reduces body roll and balances out understeer."
+  },
+  {
+    "id": "swaybar-rwd",
+    "name": "Front and rear sway bars",
+    "category": "sway-bar",
+    "cost": 400,
+    "compatible_vehicles": ["mustang-gt-s550", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 0, "handling": 5, "braking": 0},
+    "requires": [],
+    "reason": "Reduces body roll and lets you adjust handling balance."
+  },
+  {
+    "id": "alignment",
+    "name": "Performance alignment",
+    "category": "alignment",
+    "cost": 150,
+    "compatible_vehicles": ["civic-si-10", "wrx-va", "gti-mk7", "mustang-gt-s550", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 0, "handling": 5, "braking": 1},
+    "requires": [],
+    "reason": "Adds camber so the tires use their full contact patch."
+  },
+  {
+    "id": "diff-gti",
+    "name": "Limited-slip differential",
+    "category": "differential",
+    "cost": 1300,
+    "compatible_vehicles": ["gti-mk7"],
+    "ratings": {"acceleration": 4, "handling": 7, "braking": 0},
+    "requires": [],
+    "reason": "Puts power down out of corners without inside wheelspin."
+  },
+  {
+    "id": "pads-compact",
+    "name": "Performance brake pads and rotors",
+    "category": "brake-hardware",
+    "cost": 360,
+    "compatible_vehicles": ["civic-si-10", "gti-mk7", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 0, "handling": 0, "braking": 7},
+    "requires": [],
+    "reason": "Higher bite and better fade resistance."
+  },
+  {
+    "id": "pads-wide",
+    "name": "Performance brake pads and rotors",
+    "category": "brake-hardware",
+    "cost": 520,
+    "compatible_vehicles": ["wrx-va", "mustang-gt-s550"],
+    "ratings": {"acceleration": 0, "handling": 0, "braking": 7},
+    "requires": [],
+    "reason": "Higher bite and better fade resistance."
+  },
+  {
+    "id": "fluid",
+    "name": "High-temperature brake fluid",
+    "category": "brake-fluid",
+    "cost": 45,
+    "compatible_vehicles": ["civic-si-10", "wrx-va", "gti-mk7", "mustang-gt-s550", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 0, "handling": 0, "braking": 4},
+    "requires": [],
+    "reason": "Prevents a soft pedal during repeated hard stops."
+  },
+  {
+    "id": "lines",
+    "name": "Stainless steel brake lines",
+    "category": "brake-lines",
+    "cost": 140,
+    "compatible_vehicles": ["civic-si-10", "wrx-va", "gti-mk7", "mustang-gt-s550", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 0, "handling": 0, "braking": 4},
+    "requires": [],
+    "reason": "Firmer pedal feel than rubber lines."
+  },
+  {
+    "id": "bbk-compact",
+    "name": "Front big brake kit",
+    "category": "brake-hardware",
+    "cost": 1500,
+    "compatible_vehicles": ["civic-si-10", "gti-mk7", "miata-nd2", "gr86"],
+    "ratings": {"acceleration": 0, "handling": 0, "braking": 8},
+    "requires": [],
+    "reason": "Larger calipers and rotors handle track-day heat."
+  },
+  {
+    "id": "bbk-wide",
+    "name": "Front big brake kit",
+    "category": "brake-hardware",
+    "cost": 2200,
+    "compatible_vehicles": ["wrx-va", "mustang-gt-s550"],
+    "ratings": {"acceleration": 0, "handling": 0, "braking": 8},
+    "requires": [],
+    "reason": "Larger calipers and rotors handle track-day heat."
+  }
+]

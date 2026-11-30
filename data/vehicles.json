@@ -1,0 +1,8 @@
+[
+  {"id": "civic-si-10", "make": "Honda", "model": "Civic Si", "years": "2017-2020", "engine": "1.5L turbo I4", "drivetrain": "FWD", "stock_hp": 205},
+  {"id": "wrx-va", "make": "Subaru", "model": "WRX", "years": "2015-2021", "engine": "2.0L turbo H4", "drivetrain": "AWD", "stock_hp": 268},
+  {"id": "gti-mk7", "make": "Volkswagen", "model": "Golf GTI", "years": "2015-2017", "engine": "2.0L turbo I4", "drivetrain": "FWD", "stock_hp": 210},
+  {"id": "mustang-gt-s550", "make": "Ford", "model": "Mustang GT", "years": "2015-2017", "engine": "5.0L V8", "drivetrain": "RWD", "stock_hp": 435},
+  {"id": "miata-nd2", "make": "Mazda", "model": "MX-5 Miata", "years": "2019-2023", "engine": "2.0L I4", "drivetrain": "RWD", "stock_hp": 181},
+  {"id": "gr86", "make": "Toyota", "model": "GR86", "years": "2022-2024", "engine": "2.4L H4", "drivetrain": "RWD", "stock_hp": 228}
+]
