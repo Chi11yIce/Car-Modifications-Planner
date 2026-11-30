@@ -27,6 +27,7 @@ def load_modifications(path=MODIFICATIONS_FILE):
     for mod in modifications:
         check_cost(mod, path)
         check_ratings(mod, path)
+        check_hp_gain(mod, path)
     check_requirements(modifications, path)
     return modifications
 
@@ -65,6 +66,13 @@ def check_ratings(mod, path):
     for goal in RATED_GOALS:
         if not is_number(mod.ratings.get(goal)):
             raise DataError(f"{path}: '{mod.id}' needs a numeric {goal} rating.")
+
+
+def check_hp_gain(mod, path):
+    gain = mod.hp_gain if isinstance(mod.hp_gain, dict) else {}
+    low, high = gain.get("low"), gain.get("high")
+    if not (is_number(low) and is_number(high) and 0 <= low <= high):
+        raise DataError(f"{path}: '{mod.id}' needs an hp_gain with low no greater than high.")
 
 
 def is_number(value):

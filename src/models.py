@@ -30,6 +30,8 @@ class Modification:
     ratings: dict
     requires: list
     reason: str
+    # Estimated range in horsepower, as {"low": 25, "high": 40}.
+    hp_gain: dict
 
     def fits(self, vehicle):
         return vehicle.id in self.compatible_vehicles
@@ -49,3 +51,11 @@ class BuildPlan:
     @property
     def remaining_budget(self):
         return self.budget - self.total_cost
+
+    @property
+    def estimated_hp(self):
+        """Return the (low, high) crank horsepower expected after the build."""
+        return (
+            self.vehicle.stock_hp + sum(mod.hp_gain["low"] for mod in self.modifications),
+            self.vehicle.stock_hp + sum(mod.hp_gain["high"] for mod in self.modifications),
+        )

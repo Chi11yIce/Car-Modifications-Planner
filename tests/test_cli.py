@@ -22,6 +22,14 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn("$2,340.00", output)
         self.assertIn("$160.00", output)
 
+    def test_shows_estimated_horsepower(self):
+        output = run_program(["3", "1", "2500", "n"])
+        self.assertIn("+50-70", output)
+        self.assertIn("275-310 hp", output)
+
+    def test_shows_unchanged_horsepower_for_a_braking_build(self):
+        self.assertIn("210 hp (unchanged)", run_program(["3", "3", "2500", "n"]))
+
     def test_explains_when_nothing_fits_the_budget(self):
         output = run_program(["1", "1", "5", "n"])
         self.assertIn("No modification for this goal fits your budget", output)

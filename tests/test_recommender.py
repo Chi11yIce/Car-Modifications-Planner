@@ -9,7 +9,7 @@ from src.recommender import create_build_plan
 CAR = Vehicle("car", "Test", "Car", "2020", "2.0L", "RWD", 200)
 
 
-def make_mod(id, cost, acceleration, category=None, requires=(), vehicles=("car",)):
+def make_mod(id, cost, acceleration, category=None, requires=(), vehicles=("car",), hp_gain=(0, 0)):
     return Modification(
         id=id,
         name=id,
@@ -19,6 +19,7 @@ def make_mod(id, cost, acceleration, category=None, requires=(), vehicles=("car"
         ratings={"acceleration": acceleration, "handling": 0, "braking": 0},
         requires=list(requires),
         reason="",
+        hp_gain={"low": hp_gain[0], "high": hp_gain[1]},
     )
 
 
@@ -69,6 +70,17 @@ class RecommendationTests(unittest.TestCase):
     def test_empty_plan_keeps_the_whole_budget(self):
         plan = create_build_plan(CAR, "acceleration", 50, [make_mod("part", 100, 5)])
         self.assertEqual((plan.modifications, plan.total_cost, plan.remaining_budget), ([], 0, 50))
+
+
+class HorsepowerEstimateTests(unittest.TestCase):
+    def test_adds_gains_to_stock_power(self):
+        mods = [make_mod("tune", 100, 5, hp_gain=(25, 40)), make_mod("intake", 50, 2, hp_gain=(5, 10))]
+        plan = create_build_plan(CAR, "acceleration", 500, mods)
+        self.assertEqual(plan.estimated_hp, (230, 250))
+
+    def test_equals_stock_power_for_an_empty_plan(self):
+        plan = create_build_plan(CAR, "acceleration", 10, [])
+        self.assertEqual(plan.estimated_hp, (200, 200))
 
 
 class ShippedDataTests(unittest.TestCase):
