@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ModMatch: Car Modification Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="{{ url_for('home') }}">ModMatch</a>
+    <p>Upgrades that fit your car, your goal, and your budget.</p>
+  </header>
+
+  <main>
+    <form class="planner" method="get" action="{{ url_for('home') }}">
+      <label>
+        <span>Vehicle</span>
+        <select name="vehicle" required>
+          <option value="">Choose a vehicle</option>
+          {% for vehicle in vehicles %}
+          <option value="{{ vehicle.id }}" {% if form.vehicle == vehicle.id %}selected{% endif %}>{{ vehicle.display_name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <fieldset>
+        <legend>Performance goal</legend>
+        <div class="goals">
+          {% for goal in goals %}
+          <label>
+            <input type="radio" name="goal" value="{{ goal }}" required {% if form.goal == goal %}checked{% endif %}>
+            <span>{{ goal.capitalize() }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <label>
+        <span>Budget</span>
+        <input name="budget" inputmode="decimal" placeholder="$2,500" required value="{{ form.budget }}">
+      </label>
+
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <button type="submit">Plan my build</button>
+    </form>
+
+    {% if plan %}
+    <article class="sticker">
+      <header>
+        <p class="sticker-goal">{{ plan.goal.capitalize() }} build</p>
+        <h1>{{ plan.vehicle.make }} {{ plan.vehicle.model }}</h1>
+        <p>{{ plan.vehicle.years }}, {{ plan.vehicle.engine }}, {{ plan.vehicle.drivetrain }}</p>
+      </header>
+
+      <dl class="specs">
+        <div><dt>Stock power</dt><dd>{{ plan.vehicle.stock_hp }} hp</dd></div>
+        <div><dt>Estimated power</dt><dd>{{ plan|estimated_hp }}</dd></div>
+      </dl>
+
+      {% if plan.modifications %}
+      <h2>Recommended modifications, in order</h2>
+      <ol class="parts">
+        {% for mod in plan.modifications %}
+        <li>
+          <div>
+            <h3>{{ mod.name }}</h3>
+            <p>{{ mod.reason }}</p>
+          </div>
+          <span class="gain">{% if mod.hp_gain.high %}{{ mod|hp_gain }} hp{% endif %}</span>
+          <span class="price">${{ "{:,}".format(mod.cost) }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p class="empty">{{ no_modifications_message }}</p>
+      {% endif %}
+
+      <footer>
+        <meter min="0" max="{{ plan.budget }}" value="{{ plan.total_cost }}" aria-label="Share of budget used"></meter>
+        <dl class="totals">
+          <div><dt>Budget</dt><dd>${{ "{:,.2f}".format(plan.budget) }}</dd></div>
+          <div><dt>Total cost</dt><dd>${{ "{:,.2f}".format(plan.total_cost) }}</dd></div>
+          <div class="remaining"><dt>Remaining</dt><dd>${{ "{:,.2f}".format(plan.remaining_budget) }}</dd></div>
+        </dl>
+        <p class="fine-print">Costs and horsepower are estimates for parts only. Confirm fitment and local emissions rules before you buy.</p>
+      </footer>
+    </article>
+    {% else %}
+    <section class="sticker blank">
+      <h1>Your build sheet goes here</h1>
+      <p>Pick a vehicle, a goal, and a budget. ModMatch finds the parts that fit your car and help most for the money.</p>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
