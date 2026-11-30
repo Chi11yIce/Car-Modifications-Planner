@@ -11,3 +11,7 @@ def choose_from_menu(title, options):
 
 def prompt_for_budget():
     return float(input("\nEnter your budget in dollars: "))
+
+
+def prompt_yes_no(question):
+    return input(f"{question} (y/n): ").strip().lower() == "y"

@@ -1,0 +1,32 @@
+"""Formats a build plan as plain text for the terminal."""
+
+from tabulate import tabulate
+
+
+def format_plan(plan):
+    sections = [
+        f"\n{plan.goal.capitalize()} build: {plan.vehicle.display_name}",
+        f"{plan.vehicle.engine}, {plan.vehicle.drivetrain}, {plan.vehicle.stock_hp} hp stock\n",
+        format_modification_table(plan.modifications),
+        "",
+        format_budget_summary(plan),
+    ]
+    return "\n".join(sections)
+
+
+def format_modification_table(modifications):
+    rows = [
+        [priority, mod.name, f"${mod.cost:,}", mod.reason]
+        for priority, mod in enumerate(modifications, start=1)
+    ]
+    headers = ["#", "Modification", "Est. cost", "Why"]
+    return tabulate(rows, headers=headers, colalign=("right", "left", "right", "left"))
+
+
+def format_budget_summary(plan):
+    rows = [
+        ["Budget", f"${plan.budget:,.2f}"],
+        ["Total cost", f"${plan.total_cost:,.2f}"],
+        ["Remaining", f"${plan.remaining_budget:,.2f}"],
+    ]
+    return tabulate(rows, tablefmt="plain", colalign=("left", "right"))
