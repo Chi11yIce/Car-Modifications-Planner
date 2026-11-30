@@ -15,6 +15,7 @@ VALID_MODIFICATION = {
     "ratings": {"acceleration": 1, "handling": 2, "braking": 3},
     "requires": [],
     "reason": "Grip.",
+    "hp_gain": {"low": 0, "high": 0},
 }
 
 
@@ -72,6 +73,11 @@ class InvalidDataTests(unittest.TestCase):
         for ratings in ({"handling": 1}, {"acceleration": "9", "handling": 1, "braking": 1}, None):
             with self.subTest(ratings=ratings):
                 self.assert_modification_rejected(ratings=ratings)
+
+    def test_invalid_horsepower_gains(self):
+        for gain in (None, {}, {"low": 10, "high": 5}, {"low": -1, "high": 5}, {"low": "1", "high": 2}):
+            with self.subTest(gain=gain):
+                self.assert_modification_rejected(hp_gain=gain)
 
     def test_unknown_requirement(self):
         self.assert_modification_rejected(requires=["missing-part"])
