@@ -56,10 +56,10 @@ def parse_budget(text):
     if not cleaned:
         raise ValueError("Please enter a budget.")
     try:
-        budget = float(cleaned)
+        budget = round(float(cleaned), 2)
     except ValueError:
         raise ValueError("Please enter the budget as a number, such as 2500.") from None
-    # float() accepts "nan" and "inf", and nan would slip past the range check.
+    # float() accepts "nan" and "inf", which are not usable amounts.
     if not math.isfinite(budget) or not 0 < budget <= MAX_BUDGET:
         raise ValueError(f"Please enter a budget above $0 and up to ${MAX_BUDGET:,}.")
-    return round(budget, 2)
+    return budget

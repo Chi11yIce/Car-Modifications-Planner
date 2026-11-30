@@ -191,43 +191,43 @@
   },
   {
     "id": "tires-compact",
-    "name": "Performance summer tires (set of 4)",
+    "name": "Performance summer tires",
     "category": "tires",
     "cost": 720,
     "compatible_vehicles": ["civic-si-10", "gti-mk7", "miata-nd2", "gr86"],
     "ratings": {"acceleration": 5, "handling": 9, "braking": 8},
     "requires": [],
-    "reason": "Grip improves launching, cornering, and stopping all at once."
+    "reason": "Set of 4. Grip improves launching, cornering, and stopping all at once."
   },
   {
     "id": "tires-wide",
-    "name": "Performance summer tires (set of 4)",
+    "name": "Performance summer tires",
     "category": "tires",
     "cost": 1080,
     "compatible_vehicles": ["wrx-va", "mustang-gt-s550"],
     "ratings": {"acceleration": 5, "handling": 9, "braking": 8},
     "requires": [],
-    "reason": "Grip improves launching, cornering, and stopping all at once."
+    "reason": "Set of 4. Grip improves launching, cornering, and stopping all at once."
   },
   {
     "id": "wheels-compact",
-    "name": "Lightweight 17-inch wheels (set of 4)",
+    "name": "Lightweight 17-inch wheels",
     "category": "wheels",
     "cost": 1150,
     "compatible_vehicles": ["civic-si-10", "gti-mk7", "miata-nd2", "gr86"],
     "ratings": {"acceleration": 3, "handling": 5, "braking": 3},
     "requires": [],
-    "reason": "Less unsprung weight improves response over bumps."
+    "reason": "Set of 4. Less unsprung weight improves response over bumps."
   },
   {
     "id": "wheels-wide",
-    "name": "Lightweight 18-inch wheels (set of 4)",
+    "name": "Lightweight 18-inch wheels",
     "category": "wheels",
     "cost": 1650,
     "compatible_vehicles": ["wrx-va", "mustang-gt-s550"],
     "ratings": {"acceleration": 3, "handling": 5, "braking": 3},
     "requires": [],
-    "reason": "Less unsprung weight improves response over bumps."
+    "reason": "Set of 4. Less unsprung weight improves response over bumps."
   },
   {
     "id": "springs-compact",
@@ -321,7 +321,7 @@
   },
   {
     "id": "pads-compact",
-    "name": "Performance brake pads and rotors",
+    "name": "Brake pads and rotors",
     "category": "brake-hardware",
     "cost": 360,
     "compatible_vehicles": ["civic-si-10", "gti-mk7", "miata-nd2", "gr86"],
@@ -331,7 +331,7 @@
   },
   {
     "id": "pads-wide",
-    "name": "Performance brake pads and rotors",
+    "name": "Brake pads and rotors",
     "category": "brake-hardware",
     "cost": 520,
     "compatible_vehicles": ["wrx-va", "mustang-gt-s550"],

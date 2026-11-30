@@ -2,6 +2,9 @@
 
 from tabulate import tabulate
 
+# Wraps the longest column so the table stays readable in an 80-column terminal.
+REASON_WIDTH = 32
+
 NO_MODIFICATIONS_MESSAGE = (
     "No modification for this goal fits your budget. "
     "Try a larger budget or a different goal."
@@ -27,7 +30,12 @@ def format_modification_table(modifications):
         for priority, mod in enumerate(modifications, start=1)
     ]
     headers = ["#", "Modification", "Est. cost", "Why"]
-    return tabulate(rows, headers=headers, colalign=("right", "left", "right", "left"))
+    return tabulate(
+        rows,
+        headers=headers,
+        colalign=("right", "left", "right", "left"),
+        maxcolwidths=[None, None, None, REASON_WIDTH],
+    )
 
 
 def format_budget_summary(plan):

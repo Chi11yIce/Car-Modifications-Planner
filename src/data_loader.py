@@ -25,6 +25,7 @@ def load_vehicles(path=VEHICLES_FILE):
 def load_modifications(path=MODIFICATIONS_FILE):
     modifications = load_records(path, Modification)
     for mod in modifications:
+        check_cost(mod, path)
         check_ratings(mod, path)
     check_requirements(modifications, path)
     return modifications
@@ -53,10 +54,22 @@ def read_json(path):
         raise DataError(f"{path} is not valid JSON: {error}") from error
 
 
+def check_cost(mod, path):
+    if not is_number(mod.cost) or mod.cost <= 0:
+        raise DataError(f"{path}: '{mod.id}' needs a cost above 0.")
+
+
 def check_ratings(mod, path):
-    missing = [goal for goal in RATED_GOALS if goal not in mod.ratings]
-    if missing:
-        raise DataError(f"{path}: '{mod.id}' has no rating for {', '.join(missing)}.")
+    if not isinstance(mod.ratings, dict):
+        raise DataError(f"{path}: '{mod.id}' needs a rating for each goal.")
+    for goal in RATED_GOALS:
+        if not is_number(mod.ratings.get(goal)):
+            raise DataError(f"{path}: '{mod.id}' needs a numeric {goal} rating.")
+
+
+def is_number(value):
+    # JSON true and false load as bool, which Python counts as an int.
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
 def check_requirements(modifications, path):
