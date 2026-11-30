@@ -28,7 +28,7 @@ The command line and the website share the same engine, so they always give the 
 | `src/plan_display.py` | Formats a plan for the terminal |
 | `data/` | Vehicle and modification data |
 | `tests/` | Automated tests |
-| `docs/` | Design doc, system diagram, and presentation outline |
+| `docs/` | Design doc, system diagram, presentation outline, and demo video |
 
 ## Tech Stack
 
@@ -169,6 +169,7 @@ MVP ("Do" quadrant):
 - [x] Add error handling and input validation
 - [x] Test the complete program and fix bugs
 - [x] Finalize documentation and presentation outline
+- [x] Record the video walkthrough
 
 "Schedule" quadrant:
 
@@ -180,8 +181,7 @@ MVP ("Do" quadrant):
 Coming next:
 
 - [ ] Let users mark parts they already own
-- [ ] Record the video walkthrough
 
 ## Demo
 
-Video walkthrough: coming soon.
+[Watch the video walkthrough](https://github.com/Chi11yIce/Car-Modifications-Planner/blob/main/docs/demo.mp4) (3 min 49 s). If it does not play in the browser, [open or download the video file](https://github.com/Chi11yIce/Car-Modifications-Planner/raw/main/docs/demo.mp4).
