@@ -33,3 +33,19 @@ class Modification:
 
     def fits(self, vehicle):
         return vehicle.id in self.compatible_vehicles
+
+
+@dataclass(frozen=True)
+class BuildPlan:
+    vehicle: Vehicle
+    goal: str
+    budget: float
+    modifications: list
+
+    @property
+    def total_cost(self):
+        return sum(mod.cost for mod in self.modifications)
+
+    @property
+    def remaining_budget(self):
+        return self.budget - self.total_cost

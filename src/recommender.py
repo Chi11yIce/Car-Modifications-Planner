@@ -1,13 +1,14 @@
 """Chooses the best set of compatible modifications for a budget and goal."""
 
 from src.goals import score_for_goal
+from src.models import BuildPlan
 
 
-def recommend(vehicle, goal, budget, modifications):
-    """Return the highest-scoring affordable modifications, in install order."""
+def create_build_plan(vehicle, goal, budget, modifications):
+    """Return a plan with the highest-scoring affordable modifications."""
     compatible = [mod for mod in modifications if mod.fits(vehicle)]
     selected = find_best_combination(compatible, goal, budget)
-    return order_by_priority(selected, goal)
+    return BuildPlan(vehicle, goal, budget, order_by_priority(selected, goal))
 
 
 def find_best_combination(modifications, goal, budget):
