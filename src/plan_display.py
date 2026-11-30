@@ -2,6 +2,11 @@
 
 from tabulate import tabulate
 
+NO_MODIFICATIONS_MESSAGE = (
+    "No modification for this goal fits your budget. "
+    "Try a larger budget or a different goal."
+)
+
 
 def format_plan(plan):
     sections = [
@@ -15,6 +20,8 @@ def format_plan(plan):
 
 
 def format_modification_table(modifications):
+    if not modifications:
+        return NO_MODIFICATIONS_MESSAGE
     rows = [
         [priority, mod.name, f"${mod.cost:,}", mod.reason]
         for priority, mod in enumerate(modifications, start=1)
