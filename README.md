@@ -184,4 +184,4 @@ Coming next:
 
 ## Demo
 
-[Watch the video walkthrough](https://github.com/Chi11yIce/Car-Modifications-Planner/blob/main/docs/demo.mp4) (3 min 49 s). If it does not play in the browser, [open or download the video file](https://github.com/Chi11yIce/Car-Modifications-Planner/raw/main/docs/demo.mp4).
+[Video walkthrough](https://github.com/Chi11yIce/Car-Modifications-Planner/raw/main/docs/demo.mp4) (MP4, 3 min 49 s). The link downloads the video, which is also in this repository at `docs/demo.mp4`.
